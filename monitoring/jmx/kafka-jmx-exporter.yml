@@ -1,0 +1,42 @@
+lowercaseOutputName: true
+lowercaseOutputLabelNames: true
+
+rules:
+  - pattern: "kafka.server<type=BrokerTopicMetrics, name=(.+), topic=(.+)><>(.+):"
+    name: "kafka_server_brokertopicmetrics_$1_$3"
+    labels:
+      topic: "$2"
+
+  - pattern: "kafka.server<type=BrokerTopicMetrics, name=(.+)><>(.+):"
+    name: "kafka_server_brokertopicmetrics_$1_$2"
+
+  - pattern: "kafka.server<type=ReplicaManager, name=(.+)><>(.+):"
+    name: "kafka_server_replicamanager_$1_$2"
+
+  - pattern: "kafka.controller<type=KafkaController, name=(.+)><>(.+):"
+    name: "kafka_controller_kafkacontroller_$1_$2"
+
+  - pattern: "kafka.server<type=SessionExpireListener, name=(.+)><>(.+):"
+    name: "kafka_server_sessionexpirelistener_$1_$2"
+
+  - pattern: "kafka.network<type=RequestMetrics, name=(.+), request=(.+)><>(.+):"
+    name: "kafka_network_requestmetrics_$1_$3"
+    labels:
+      request: "$2"
+
+  - pattern: "kafka.log<type=LogFlushStats, name=(.+)><>(.+):"
+    name: "kafka_log_logflushstats_$1_$2"
+
+  - pattern: "kafka.server<type=KafkaRequestHandlerPool, name=(.+)><>(.+):"
+    name: "kafka_server_kafkarequesthandlerpool_$1_$2"
+
+  - pattern: "java.lang<type=OperatingSystem><>(.+):"
+    name: "jvm_os_$1"
+
+  - pattern: "java.lang<type=Memory><HeapMemoryUsage>(.+):"
+    name: "jvm_memory_heap_$1"
+
+  - pattern: "java.lang<type=GarbageCollector, name=(.+)><>(.+):"
+    name: "jvm_gc_$1_$2"
+    labels:
+      gc: "$1"
